@@ -1,6 +1,4 @@
-= Morse Smale complexes for triangle meshes =
-
-This code is developed to compute the Morse-Smale complex of 2D triangle meshes. 
+This code is developed to compute the Morse-Smale complex of 2D triangle meshes based on [[this|http://vgl.serc.iisc.ernet.in/pub/paper.php?pid=024]] paper. Please cite contact and cite if you are using this code for research purposes. This code may be used freely for research and non-commercial purposes only.
 
 ==Obtaining the Code==
 
@@ -93,7 +91,7 @@ The ascii file has 4 major portions. The first lists the no of critical cells. T
 
 The third lists combinatorial connections per critical cell, separately as descending and ascending connections.
 
-The fourth lists cellids that comprise of the ascending and descending manifolds. This is a bit internal but more details on what these cellids are will be made available in the future. 
+The fourth lists cellids that comprise of the ascending and descending manifolds. This is a bit internal but more details on what these cellids are will be made based on requests. 
 
 
 
