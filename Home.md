@@ -1,1 +1,1 @@
-Welcome to the mscomplex-tri wiki!
+[[Morse-Smale-complexes-for-triangle-meshes]]
