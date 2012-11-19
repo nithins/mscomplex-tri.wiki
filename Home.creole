@@ -1,4 +1,4 @@
-This code is developed to compute the Morse-Smale complex of 2D triangle meshes based on [[this|http://vgl.serc.iisc.ernet.in/pub/paper.php?pid=024]] paper. Please cite contact and cite if you are using this code for research purposes. This code may be used freely for research and non-commercial purposes only.
+This code is developed to compute the Morse-Smale complex of 2D triangle meshes based on [[this|http://vgl.serc.iisc.ernet.in/pub/paper.php?pid=024]] paper. Please contact the author and cite if you are using this code for research purposes. This code may be used freely for research and non-commercial purposes only.
 
 ==Obtaining the Code==
 
@@ -77,7 +77,7 @@ The tool is launched as follows
 $ mscomplex-tri -t <tri-file> -b <bin-file> -s <simplification threshold> -c <scalar func to use>
 }}}
 
-Typically two versions of the Morse-Smale complex is outputted. The outputs are a binary and ascii files with the name **.mscomplex.bin**/**.mscomplex.txt** appended to the **.tri** file name. 
+Typically two versions of the Morse-Smale complex produced as output. The outputs are a binary and ascii file for each version. The name **.mscomplex.bin**/**.mscomplex.txt** is appended to the **.tri** file name. 
 
 The first is with **epsilon-persistent** simplification contains the suffix **full** added to it. This should be regarded as the MS complex with no simplification since only pairs that have arbitrarily small persistence are removed. This is done because the gradient algorithm may often generate more critical points than necessary to track the evolution of level sets. 
 
