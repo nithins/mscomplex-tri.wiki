@@ -32,7 +32,9 @@ Disable the BUILD_VIEWER option if you don't need it and then run make.
 $ make
 }}}
 
-For the viewer you'll need [[Qt4|http://qt-project.org/downloads]],  [[QGLviewer|http://www.libqglviewer.com]] and [[PythonQt|http://pythonqt.sourceforge.net/index.html]]. Note that while the first two ship with most linux package-managers the third i.e., PythonQt has to be installed from source. 
+For the viewer you'll need [[Qt4|http://qt-project.org/downloads]],  [[QGLviewer|http://www.libqglviewer.com]] and [[PythonQt|http://pythonqt.sourceforge.net/index.html]]. Note that while the first two ship with most linux package-managers. As of writing this, PythonQt has to be installed from source.
+
+Note: The cmake script to find QGLViewer does not seem to locate the QGLViewer library in ubuntu linux 12.04. In that case, you may have to explicitly set the the QGLVIEWER_LIBRARY variable (with full path) with cmake-gui.  
 
 ==Running the code ==
 
@@ -91,7 +93,10 @@ The ascii file has 4 major portions. The first lists the no of critical cells. T
 
 The third lists combinatorial connections per critical cell, separately as descending and ascending connections.
 
-The fourth lists cellids that comprise of the ascending and descending manifolds. This is a bit internal but more details on what these cellids are will be made based on requests. 
+The fourth lists cellids that comprise of the ascending and descending manifolds. This is a bit internal but more details on what these cellids will be made based on requests. 
+
+==Using the viewer==
+See [[here|The-Viewer]] for more details.
 
 
 
