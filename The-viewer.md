@@ -8,7 +8,38 @@ For the active Ms complex the middle pane shows the per critical cell info in th
 
 The really cool stuff is what can be done using the third pane (rightmost). This allows you to script the gui interaction process. Often you'll need to load specific data such as certain critical cells of a dataset or some descending manifolds etc. The whole loading process and critical cell selection, setting of colors, and even taking screen shots can be scripted. 
 
-Script commands may be keyed in on the third pane or loaded via the file menu. The following is a script I've used for loading the MS-complex of all time-steps of the Hurricane Isabel dataset and taking snapshots after setting up some aspects. Since all of this is mostly on a per need basis, I don't think I'm ever going to document this part and would hope that if you are using this, you would figure out how to use it yourself. So here's the script.  
+Script commands may be keyed in on the third pane or loaded via the file menu or loaded via command line.  Since all of this is mostly on a per need basis, I don't think I'm ever going to document this part and would hope that if you are using this, you would figure out how to use it yourself. So here's the script.  
+
+The following is a basic script to load the mscomplex and enable visualization of the des manifold of maxima and asc manifold of saddles in the interior of the mscomplex.
+
+```python
+from PythonQt import *
+
+ms_mw.load_mscomplex('wgauss.off','wgauss.off.mscomplex.bin')
+
+sz = ms_mw.msc_conf_dim()
+W,H = sz.width(),sz.height()
+
+ncps = H
+
+htoi = dict( [ (s,i) for i,s in enumerate(ms_mw.msc_conf_headers())])
+
+for c in range(ncps):
+  if ms_mw.msc_conf_get_data(htoi["index"],c) == 2 :
+    ms_mw.msc_conf_set_data(htoi["des mfold"],c,1)
+    ms_mw.msc_conf_set_data(htoi["rand des mflod color"],c,1)
+  
+  if ms_mw.msc_conf_get_data(htoi["index"],c) == 1:
+    asc = ms_mw.get_asc_cps(c)
+    if len(asc) == 2:
+      ms_mw.msc_conf_set_data(htoi["asc mfold"],c,1)
+
+```
+
+**Note:** The ms_mw is the main object that represents the application. So if you wanna do anything you'll have to call its methods. 
+
+
+The following is a script I've used for loading the MS-complex of all time-steps of the Hurricane Isabel dataset and taking snapshots after setting up some aspects.
 
 ```python
 from PythonQt import *
@@ -24,18 +55,8 @@ for i in range(1,49):
 
   W,H = sz.width(),sz.height()
 
-  index_col           = -1
-  asc_mfold_col       = -1
-  asc_mfold_color_col = -1
-
-  for w in range(0,W):
-    if ms_mw.msc_conf_header(w) == 'index':
-      index_col = w
-    if ms_mw.msc_conf_header(w) == 'asc mfold':
-      asc_mfold_col = w
-    if ms_mw.msc_conf_header(w) == "asc mfold color":
-      asc_mfold_color_col = w  
-
+  htoi = dict( [ (s,i) for i,s in enumerate(ms_mw.msc_conf_headers())])
+  
   colors = [
     QtGui.QColor(170,170,255),    
     QtGui.QColor(131,131,131),    
@@ -46,7 +67,7 @@ for i in range(1,49):
   minids = []
       
   for h in range(0,H):    
-    if ms_mw.msc_conf_get_data(index_col,h) == 0 :
+    if ms_mw.msc_conf_get_data(htoi["index"],h) == 0 :
       minids.append(h)
       
   if ms_mw.get_asc_mfold_size(minids[0]) > ms_mw.get_asc_mfold_size(minids[1]):
@@ -55,8 +76,8 @@ for i in range(1,49):
   minno = 0
   
   for h in minids:
-    ms_mw.msc_conf_set_data(asc_mfold_col,h,1)
-    ms_mw.msc_conf_set_data(asc_mfold_color_col,h,colors[minno%4])    
+    ms_mw.msc_conf_set_data(htoi["asc mfold"],h,1)
+    ms_mw.msc_conf_set_data(htoi["asc mfold color"],h,colors[minno%4])    
     minno += 1
     
   ms_mw.render_cp(minids[0])
@@ -79,10 +100,6 @@ for i in range(1,49):
 
 ```
 
-A couple of notes:
+**Note 1** The critical cells in the list in the middle table are only the ones that have survived. So, in the script the indexing is to this list. In the handler code, this is translated back to the index of the actual critical cell in the list of all critical cells (as in the **mscomplex.bin/txt** file).  
 
-**Note 1** the ms_mw is the main object that represents the application. So if you wanna do anything you'll have to call its methods. 
-
-**Note 2** The critical cells in the list in the middle table are only the ones that have survived. So, in the script the indexing is to this list. In the handler code, this is translated back to the index of the actual critical cell in the list of all critical cells (as in the **mscomplex.bin/txt** file).  
-
-**Note 3** For keeping a particular orientation, I load the files and setup a view and then kill the application by pressing esc after clicking on the render window. This causes a state save of the qgl-viewer object, which among other things, saves the OpenGL modelview matrix in a file called **.qglviewer.xml**. This is then loaded when the app comes up the next time. This is how I was able to automate the taking of screen shots in the same view via the above script. 
+**Note 2** For keeping a particular orientation, I load the files and setup a view and then kill the application by pressing esc after clicking on the render window. This causes a state save of the qgl-viewer object, which among other things, saves the OpenGL modelview matrix in a file called **.qglviewer.xml**. This is then loaded when the app comes up the next time. This is how I was able to automate the taking of screen shots in the same view via the above script. 
