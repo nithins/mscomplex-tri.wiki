@@ -65,45 +65,12 @@ Carry out the same steps as before with the BUILD_VIEWER option enabled with cma
 
 ==Running the code ==
 
-The main executable is command line tool named **mscomplex-tri**. It accepts a 2-manifold domain with boundary expressed as a collection of triangles. The input is via an ascii file with extension **.tri** along with a **.bin** file. The following is the format of a **.tri** file. 
-
-{{{
-<v> <t> 
-x1 y1 z1 
-x2 y2 z1 
-..
-..
-xv yv zv 
-a1 b1 c1 
-a2 b2 c2 
-..
-..
-at bt ct 
-}}}
-
-Here **v** is the number of vertices **t** is the number of triangles.
-
-The **.bin** file is a binary format that contains the scalar functions per vertex one of which is used to compute the MS complex. 
-
-{{{
-V (32 bit integer)                4-bytes
-C (32 bit integer)                4-bytes
-comp0 name (32 8bit chars)       32-bytes
-comp1 name (32 8bit chars)       32-bytes
-...
-...  
-compC-1 name  (32 8bit chars)    32-bytes
-f00 f01 ...f0C     (32 bit floats) C*4-bytes
-f10 f11 ...f1C     (32 bit floats) C*4-bytes
-...
-fV0 fV1 ...fV-1C-1 (32 bit floats) C*4-bytes
-
-}}}
+The main executable is command line tool named **mscomplex-tri**. It accepts a 2-manifold domain (with or without boundary) expressed as a collection of triangles. The input can be specified as a **.tri** and **.bin** file (see  [[here|Tri-Bin-Format]] for details) or a slightly amended variant of the popular **[[OFF|http://people.sc.fsu.edu/~jburkardt/data/off/off.html]]** format. In the off format, specifying per vertex functions other than x,y,z coordinates is accepted.
 
 The tool is launched as follows
 
 {{{
-$ mscomplex-tri -t <tri-file> -b <bin-file> -s <simplification threshold> -c <scalar func to use>
+$ mscomplex-tri -t <tri-file> -b <bin-file> | --off-file <off-file> [-s <simplification threshold>] [-c <scalar func to use>]
 }}}
 
 Typically two versions of the Morse-Smale complex produced as output. The outputs are a binary and ascii file for each version. The name **.mscomplex.bin**/**.mscomplex.txt** is appended to the **.tri** file name. 
