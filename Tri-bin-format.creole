@@ -1,0 +1,34 @@
+The following is the format of a **.tri** file. 
+
+{{{
+<v> <t> 
+x1 y1 z1 
+x2 y2 z1 
+..
+..
+xv yv zv 
+a1 b1 c1 
+a2 b2 c2 
+..
+..
+at bt ct 
+}}}
+
+Here **v** is the number of vertices **t** is the number of triangles.
+
+The **.bin** file is a binary format that contains the scalar functions per vertex one of which is used to compute the MS complex. 
+
+{{{
+V (32 bit integer)                4-bytes
+C (32 bit integer)                4-bytes
+comp0 name (32 8bit chars)       32-bytes
+comp1 name (32 8bit chars)       32-bytes
+...
+...  
+compC-1 name  (32 8bit chars)    32-bytes
+f00 f01 ...f0C     (32 bit floats) C*4-bytes
+f10 f11 ...f1C     (32 bit floats) C*4-bytes
+...
+fV0 fV1 ...fV-1C-1 (32 bit floats) C*4-bytes
+
+}}}
