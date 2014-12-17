@@ -7,11 +7,8 @@ The code comprises of three modules.
 - A python loadable module name **pymstri**.
 - An OpenGL based visualization tool name **mscomplex-tri-viewer**.
 
-For building the code see the [[Building|Building-The-Modules]] page. 
+For building the code see the [[Building|Building-The-Modules]] page. For usage instructions, see [[here|Using-the-Main-Tool]], [[here|Using-the-Python-Module]], and [[here|Using-the-Viewer]] respectively.
 
-For usage instructions, see [[here|Using-the-Main-Tool]], [[here|Using-the-Python-Module]], and [[here|Using-the-Viewer]] respectively.
-
-See  for instructions on using the main tool.
-See [[here|Using-the-Viewer]] for more details on using the viewer. 
+The above modules were built for different purposes. See the project [[website|http://vgl.serc.iisc.ernet.in/mscomplex-tri/]] for more details. It is recommended that you install and use the python module, as it offers the most flexibility. Also, it has very minimal dependancies and is easily installable. 
 
 
