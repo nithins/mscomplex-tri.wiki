@@ -1,5 +1,3 @@
-# Using the Main Tool
-
 The main executable is command line tool named **mscomplex-tri-cl-tool**. It accepts a 2-manifold domain (with or without boundary) expressed as a collection of triangles with a scalar function specified at the vertices. The input can be specified as a **.tri-.bin** file pair (see  [[here|Tri-Bin-Format]] for details) or a slightly amended variant of the popular **[[OFF|http://people.sc.fsu.edu/~jburkardt/data/off/off.html]]** format. In the off format, specifying per vertex functions other than x,y,z coordinates is accepted. The function is specified as the fourth coordinate of the file. 
 
 The tool is launched as follows
