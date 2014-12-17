@@ -31,6 +31,13 @@ $ make install
 ```
 If all goes well, you should find a binary named **pymstri** in the install directory. 
 
+You may optionally install the example scripts. Again enable it in the build directory and install as follows. 
+
+```bash
+$ cmake -DINSTALL_PYMSTRI_SCRIPTS=1 ../mscomplex-tri
+$ make install
+```
+
 # Building the viewer
 
 ### Fetch additional code
