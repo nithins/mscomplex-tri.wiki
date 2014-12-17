@@ -22,7 +22,7 @@ If all goes well, you should find a binary named **mscomplex-tri-cl-tool** in th
 
 # Building the Python Module
  
-The python module only requires the dev librarirs of [[Python|http://www.python.org]] to be installed. 
+The python module only requires the dev libraries of [[Python|http://www.python.org]] to be installed. 
 
 The module needs to be enabled in the build directory using cmake and the rebuilt (and installed).
 ```bash
@@ -31,7 +31,7 @@ $ make install
 ```
 If all goes well, you should find a binary named **pymstri** in the install directory. 
 
-You may optionally install the example scripts. Again enable it in the build directory and install as follows. 
+The source code also contains example scripts that may be optionally installed. Again enable it in the build directory and install as follows. 
 
 ```bash
 $ cmake -DINSTALL_PYMSTRI_SCRIPTS=1 ../mscomplex-tri
@@ -65,6 +65,12 @@ $ make install
 
 If all goes well, you should find a binary named **mscomplex-tri-viewer** in the install directory. 
 
+The viewer has an **Awesome** render mode that enables high quality visualizations using OpenGL shaders. This can be enabled in the build directory as follows as follows.
+
+```bash
+$ cmake -DVIEWER_RENDER_AWESOME=1 ../mscomplex-tri
+$ make install
+```
 
 **Note 1** The cmake script to find QGLViewer does not seem to locate the QGLViewer library in ubuntu linux 12.04. In that case, you may have to explicitly set the the QGLVIEWER_LIBRARY variable (with full path) with cmake-gui.  
 
