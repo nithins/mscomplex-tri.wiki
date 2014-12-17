@@ -2,6 +2,8 @@ The instructions for building the viewer are [[here|home]].
 
 The basic gui is pretty easy to use. Launch the **mscomplex-tri-viewer** tool. From the file menu, you open a tri file and an mscomplex file (the **mscomplex.bin** file generated from the command line tool from the given **.tri** file. See [[here|Using-the-Main-tool]]).
 
+[[images/mscomplex-tri-viewer-screenshot.png]]
+
 The central window is a render window. At the bottom are 3 panes. The first (leftmost) is a table where the lines are a list of Open Mscomplexes. You can enable/disable different things such as showing the critical cells, maxima etc via a  context menu that pops up on right-clicking a particular mscomplex. 
 
 For the active Ms complex the middle pane shows the per critical cell info in the form of a table where. Again via a context menu that pops up on right clicking a row of the table you can control rendering  the ascending/descending manifolds, assigning their color etc. 
