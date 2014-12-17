@@ -6,6 +6,7 @@ Shown below is a screenshot of the application.
 
 [[images/mscomplex-tri-viewer-screenshot.png]]
 
+
 The central window is a render window. At the bottom are 3 panes. The first (leftmost) is a table where the lines are a list of Open Mscomplexes. You can enable/disable different things such as showing the critical cells, maxima etc via a  context menu that pops up on right-clicking a particular mscomplex. 
 
 For the active Ms complex the middle pane shows the per critical cell info in the form of a table where. Again via a context menu that pops up on right clicking a row of the table you can control rendering  the ascending/descending manifolds, assigning their color etc. 
