@@ -30,4 +30,4 @@ print "# voids       : ", len(maxima)
 
 Place the script and the data in the install dir (the dir containing **pymstri.so**) and execute it.
 
-There are some more sample scripts that can be installed (See [[here|Building-the-Modules#building-the-python-module]]).
+There are some more sample scripts that can be installed (See [[building the python module|Building-the-Modules#building-the-python-module]] and [[pymstri python scripts|https://github.com/nithins/mscomplex-tri/tree/master/pymstri/examples]] ).
